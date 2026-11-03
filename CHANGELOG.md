@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026.11.03
+
+### What Changed
+- The compositor toggle's notifications ("Starting compositor…" / "Stopping compositor…") speak 13 languages:
+  Dutch, German, Spanish, French, Portuguese (Brazil), Russian, Hungarian, Italian, Turkish, Polish, Japanese, Chinese (simplified) and Romanian. They follow the system language; English stays the fallback.
+
+### Technical Details
+- gettext domain `kiro-chadwm`, `.mo` files in skel `chadwm/scripts/locale/` next to the script, so they reach
+  users with the skel; the PKGBUILD needs no change. Same `_t` pattern and wording as ohmychadwm's toggle, whose
+  translations were reused. `po/make-mo.sh` extracts, merges and compiles. "..." became "…".
+
+### Files Modified
+- etc/skel/.config/chadwm/scripts/fastcompmgr-toggle.sh, etc/skel/.config/chadwm/scripts/locale/ (new)
+- po/ (new), README.md, CLAUDE.md
+
 ## 2026.10.25
 
 ### Variety + pywal keys recolour from the new wallpaper

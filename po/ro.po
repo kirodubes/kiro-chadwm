@@ -1,0 +1,26 @@
+# Romanian translations for kiro-chadwm package.
+# Copyright (C) 2026 THE kiro-chadwm'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the kiro-chadwm package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kiro-chadwm\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-03 05:37+0100\n"
+"PO-Revision-Date: 2026-11-03 05:37+0100\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: Romanian\n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < 20)) ? 1 : 2;\n"
+
+#: etc/skel/.config/chadwm/scripts/fastcompmgr-toggle.sh:19
+msgid "Stopping compositor…"
+msgstr "Se oprește compozitorul…"
+
+#: etc/skel/.config/chadwm/scripts/fastcompmgr-toggle.sh:22
+msgid "Starting compositor…"
+msgstr "Se pornește compozitorul…"

@@ -50,6 +50,12 @@ sudo cp -r usr/. /usr/
 
 - [ohmychadwm](https://github.com/erikdubois/ohmychadwm) — the full, batteries-included chadwm config (autostarts, themes, scripts).
 
+## Languages
+
+`scripts/fastcompmgr-toggle.sh` follows the system language: Dutch, German, Spanish, French, Portuguese (Brazil), Russian, Hungarian, Italian, Turkish, Polish, Japanese,
+Chinese (simplified) and Romanian, with English as the fallback. The translations live in `po/`
+(gettext); after changing the script's text run `bash po/make-mo.sh`.
+
 ## Websites
 
 Information : https://erikdubois.be
