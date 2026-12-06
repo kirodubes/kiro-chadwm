@@ -7,17 +7,22 @@
   gone and it only exists as an AUR package (chaotic-aur), so the keys did nothing. They now run `brightnessctl`
   (official `extra` repo, maintained upstream), which is a new dependency. The sxhkd brightness bindings moved from
   `xbacklight` to `brightnessctl` too.
+- **Middle-clicking the status text opens a terminal again, and so does rofi's run-in-terminal.** Both called `st`,
+  which no package installs or builds, so nothing happened. They now open `alacritty`, the terminal kiro-chadwm
+  already depends on and the one Super+Return opens.
 
 ### Technical Details
 - `light_up`/`light_down` in config.def.h, config.def-qwerty.h and config.def-azerty.h: `brightnessctl set 5%+` / `5%-`. sxhkdrc: `brightnessctl set 10%+` / `10%-`.
 - brightnessctl changes the backlight through systemd-logind, so no setuid or udev rule is needed.
 - Existing users keep their own `~/.config` copy with `light` until they update it from skel.
+- `ClkStatusText` + `Button2` in config.def.h, config.def-qwerty.h and config.def-azerty.h: `SHCMD("alacritty")`. rofi `config.rasi`: `terminal: "alacritty";`. The bundled st source in `~/.config/chadwm/st/` stays for users who build it themselves.
 
 ### Files Modified
 - `etc/skel/.config/chadwm/chadwm/config.def.h`
 - `etc/skel/.config/chadwm/chadwm/config.def-qwerty.h`
 - `etc/skel/.config/chadwm/chadwm/config.def-azerty.h`
 - `etc/skel/.config/chadwm/sxhkd/sxhkdrc`
+- `etc/skel/.config/chadwm/rofi/config.rasi`
 
 ## 2026.11.20
 
