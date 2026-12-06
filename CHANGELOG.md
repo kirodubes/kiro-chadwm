@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026.12.06
+
+### What Changed
+- **The brightness keys work again.** chadwm ran `/usr/bin/light`, which no package installed: its GitHub repo is
+  gone and it only exists as an AUR package (chaotic-aur), so the keys did nothing. They now run `brightnessctl`
+  (official `extra` repo, maintained upstream), which is a new dependency. The sxhkd brightness bindings moved from
+  `xbacklight` to `brightnessctl` too.
+
+### Technical Details
+- `light_up`/`light_down` in config.def.h, config.def-qwerty.h and config.def-azerty.h: `brightnessctl set 5%+` / `5%-`. sxhkdrc: `brightnessctl set 10%+` / `10%-`.
+- brightnessctl changes the backlight through systemd-logind, so no setuid or udev rule is needed.
+- Existing users keep their own `~/.config` copy with `light` until they update it from skel.
+
+### Files Modified
+- `etc/skel/.config/chadwm/chadwm/config.def.h`
+- `etc/skel/.config/chadwm/chadwm/config.def-qwerty.h`
+- `etc/skel/.config/chadwm/chadwm/config.def-azerty.h`
+- `etc/skel/.config/chadwm/sxhkd/sxhkdrc`
+
 ## 2026.11.20
 
 ### What Changed
