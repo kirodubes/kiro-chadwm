@@ -293,17 +293,28 @@ static const Key keys[] = {
     { MODKEY,                           XK_i,       hidewin,        {0} },
     { MODKEY|ShiftMask,                 XK_i,       restorewin,     {0} },
 
-    // qwerty keyboard
-
-    //TAGKEYS(                            XK_1,                       0)
-    //TAGKEYS(                            XK_2,                       1)
-    //TAGKEYS(                            XK_3,                       2)
-    //TAGKEYS(                            XK_4,                       3)
-    //TAGKEYS(                            XK_5,                       4)
-    //TAGKEYS(                            XK_6,                       5)
-    //TAGKEYS(                            XK_7,                       6)
-    //TAGKEYS(                            XK_8,                       7)
-    //TAGKEYS(                            XK_9,                       8)
+    // qwerty keyboard: on together with the AZERTY keys below, so super+1..9 work on a QWERTY install too
+    // (2026-12-06, picard en_US/us: super+2 did nothing). dwm matches the unshifted symbol of a key, so on
+    // AZERTY the digit keys give & é " ... and only the AZERTY lines fire; on QWERTY the digits fire.
+    TAGKEYS(                               XK_1,                        0)
+    TAGKEYS(                               XK_2,                        1)
+    TAGKEYS(                               XK_3,                        2)
+    TAGKEYS(                               XK_4,                        3)
+    TAGKEYS(                               XK_5,                        4)
+    TAGKEYS(                               XK_6,                        5)
+    TAGKEYS(                               XK_7,                        6)
+    TAGKEYS(                               XK_8,                        7)
+    TAGKEYS(                               XK_9,                        8)
+    { MODKEY|ControlMask,               XK_6,                 incrihgaps,     {.i = +1 } },
+    { MODKEY|ControlMask|ShiftMask,     XK_6,                 incrihgaps,     {.i = -1 } },
+    { MODKEY|ControlMask,               XK_7,                 incrivgaps,     {.i = +1 } },
+    { MODKEY|ControlMask|ShiftMask,     XK_7,                 incrivgaps,     {.i = -1 } },
+    { MODKEY|ControlMask,               XK_8,                 incrohgaps,     {.i = +1 } },
+    { MODKEY|ControlMask|ShiftMask,     XK_8,                 incrohgaps,     {.i = -1 } },
+    { MODKEY|ControlMask,               XK_9,                 incrovgaps,     {.i = +1 } },
+    { MODKEY|ControlMask|ShiftMask,     XK_9,                 incrovgaps,     {.i = -1 } },
+    { MODKEY,                           XK_0,                 view,           {.ui = ~0 } },
+    { MODKEY|ShiftMask,                 XK_0,                 tag,            {.ui = ~0 } },
 
     // azerty keyboard (Belgium)
     TAGKEYS(                               XK_ampersand,                0)

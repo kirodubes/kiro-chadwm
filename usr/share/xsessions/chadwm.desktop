@@ -1,6 +1,6 @@
 [Desktop Entry]
 Encoding=UTF-8
-Name=Chadwm
+Name=Kiro Chadwm
 Comment=Dynamic window manager
 Exec=/usr/bin/exec-chadwm
 Icon=chadwm

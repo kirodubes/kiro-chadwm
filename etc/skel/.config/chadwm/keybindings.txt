@@ -1,5 +1,5 @@
 ###############################################################################
-#  KEYBINDINGS — chadwm (AZERTY)
+#  KEYBINDINGS — chadwm (AZERTY and QWERTY)
 #  Source: etc/skel/.config/chadwm/chadwm/config.def.h (AZERTY) + etc/skel/.config/chadwm/sxhkd/sxhkdrc
 #  Generated: 2026.10.19
 #  Reference for the default bindings. Changed yours? Edit this file to match.
@@ -98,12 +98,13 @@
   super + shift + Escape  xkill (click to kill)
 
 ── 3. Workspaces / Tags / Groups ─────────────────────────────────────────────
-  super + ampersand..ccedilla  switch to tag 1–9
+  super + 1..9            switch to tag 1–9 (QWERTY)
+  super + ampersand..ccedilla  switch to tag 1–9 (AZERTY)
   super + shift + ampersand..ccedilla  send window to tag 1–9
   super + ctrl + ampersand..ccedilla  toggle tag 1–9 in view
   super + ctrl + shift + ampersand..ccedilla  toggle tag 1–9 on window
-  super + agrave          view all tags
-  super + shift + agrave  send window to all tags
+  super + 0 / agrave      view all tags (QWERTY / AZERTY)
+  super + shift + 0 / agrave  send window to all tags (QWERTY / AZERTY)
   super + Tab             toggle to previous tag
   super + Left            view previous tag
   super + Right           view next tag

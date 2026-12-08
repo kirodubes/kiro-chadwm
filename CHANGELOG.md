@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026.12.08
+
+### What Changed
+- **Config folder created at login** when it is missing (a desktop installed after the user was made never got it from skel), through kiro-seed-config from kiro-system-files.
+- Workspace keys work on QWERTY too (super+1..9 next to the AZERTY keys).
+- Brightness keys use brightnessctl, limited to the backlight.
+- Session shown as "Kiro Chadwm"; the selected app-menu entry has a colour again.
+
+### Technical Details
+- Promoted from the testing twin kiro-chadwm-nemesis (e4971c1): its tested files copied in, not merged, so the twin's docs and package name stay there.
+- Tested on the twin on picard and riker (logins as new and existing users, break test, ATT install test 2026-12-08).
+
+### Files Modified
+- `etc/skel/.config/chadwm/chadwm/config.def.h`
+- `etc/skel/.config/chadwm/keybindings.txt`
+- `etc/skel/.config/chadwm/rofi/colors.rasi`
+- `usr/bin/exec-chadwm`
+- `usr/share/xsessions/chadwm.desktop`
+
 ## 2026.12.06
 
 ### What Changed
