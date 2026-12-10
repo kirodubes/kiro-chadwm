@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026.12.10
+
+### What Changed
+- **The installer starts by itself on the live ISO.** A chadwm-only ISO built with KIB has no XFCE to launch
+  Calamares, so the live session had nothing to install with. `run.sh` now starts it, the same way ohmychadwm does.
+
+### Technical Details
+- `run.sh`: `sh -c '[ -d /run/archiso/bootmnt ] && calamares_polkit -d -style kvantum' &`. The bootmnt folder exists
+  only in the live session, so on an installed system the line does nothing; nothing has to remove it after the
+  install. It runs after the polkit agent, because `calamares_polkit` asks for the password through pkexec.
+- Existing users keep their own `run.sh` (skel is copied once): only new users and fresh installs get the line.
+
+### Files Modified
+- `etc/skel/.config/chadwm/scripts/run.sh`
+
 ## 2026.12.08
 
 ### What Changed
