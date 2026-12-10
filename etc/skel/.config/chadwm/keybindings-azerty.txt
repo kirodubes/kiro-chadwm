@@ -34,6 +34,7 @@
   ctrl + alt + b          brave
   ctrl + alt + c          chromium
   ctrl + alt + g          chromium
+  ctrl + alt + h          kiro-twm-tweak-tool (resolution, wallpaper, theme, gaps)
   ctrl + alt + i          kiro-iso-builder
   ctrl + alt + o          opera
   super + shift + Return  thunar (file manager)

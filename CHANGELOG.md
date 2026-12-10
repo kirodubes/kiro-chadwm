@@ -5,6 +5,10 @@
 ### What Changed
 - **The installer starts by itself on the live ISO.** A chadwm-only ISO built with KIB has no XFCE to launch
   Calamares, so the live session had nothing to install with. `run.sh` now starts it, the same way ohmychadwm does.
+- **Ctrl+Alt+H opens the new Kiro TWM Tweak Tool**: resolution, wallpaper, colour theme, bar colours, gap and
+  border (it rebuilds chadwm for you). Listed in all three keybindings files. The package now depends on
+  `kiro-twm-tweak-tool`.
+  The same change is in the twin kiro-chadwm-nemesis.
 
 ### Technical Details
 - `run.sh`: `sh -c '[ -d /run/archiso/bootmnt ] && calamares_polkit -d -style kvantum' &`. The bootmnt folder exists
@@ -14,6 +18,8 @@
 
 ### Files Modified
 - `etc/skel/.config/chadwm/scripts/run.sh`
+- `etc/skel/.config/chadwm/sxhkd/sxhkdrc`
+- `etc/skel/.config/chadwm/keybindings.txt`, `keybindings-qwerty.txt`, `keybindings-azerty.txt`
 
 ## 2026.12.08
 
