@@ -60,5 +60,7 @@ while true; do
   interval=$((interval + 1))
 
 #  sleep 3 && xsetroot -name "$updates $(battery) $(brightness) $(cpu) $(mem) $(wlan) $(clock)"
-  sleep 3 && xsetroot -name "$updates  $(cpu) $(mem) $(clock)"
+  sleep 3
+  # xsetroot fails once X is gone, so the bar ends with the session instead of outliving the logout.
+  xsetroot -name "$updates  $(cpu) $(mem) $(clock)" || exit 0
 done

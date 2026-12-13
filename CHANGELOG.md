@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026.12.13
+
+### What Changed
+- **The bar script (`bar.sh`) no longer keeps running after logout.** Its loop never noticed that the X session had ended, the
+  same bug kiro-dusk's status loop had (still running an hour after logout on the kiro-awesome VM). It now stops on its
+  first update after X is gone.
+  The same change is in the twin kiro-chadwm-nemesis.
+
+### Technical Details
+- `xsetroot -name ... || exit 0`: xsetroot fails ("unable to open display") once X is gone, so that failure ends
+  the loop. Simpler than an `xprop -root -spy` wrapper and covers every way a session ends. Tested with a
+  throwaway Xvfb: running while X is up, gone one tick after X is killed. Reaches new users and `skell` runs (skel
+  file); an existing user's copy in `~/.config` keeps the old loop.
+
+### Files Modified
+- `etc/skel/.config/chadwm/scripts/bar.sh`
+
 ## 2026.12.11
 
 ### What Changed
