@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026.12.18
+
+### What Changed
+- **Your chosen wallpaper stays after login.** run.sh started Variety as `variety -n`, which shows the next picture,
+  so every login (and every chadwm restart from the tweak tools) replaced the wallpaper with a new one, often a random
+  download. It now starts plain `variety`; the picture in `~/.fehbg` stays (KiroTux chadwm test round, all four
+  systems).
+- **Package updates of chadwm reach the session again.** The install script built a second chadwm into
+  `/usr/local/bin`, which comes first on PATH and is owned by no package, so later updates of `/usr/bin/chadwm` were
+  never used. The recipe's `readme.install` (in KIRO-PKG-BUILD-APPS) no longer does that; `/usr/local/bin/chadwm` is
+  again only the user's own build from the tweak tools. An existing copy stays until the user removes it or applies
+  a setting.
+
+### Files Modified
+- `etc/skel/.config/chadwm/scripts/run.sh` (+ recipe `readme.install`)
+
 ## 2026.12.13
 
 ### What Changed

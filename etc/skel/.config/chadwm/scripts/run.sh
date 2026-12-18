@@ -32,7 +32,7 @@ run() {
 # ── System tray applets ───────────────────────────────────────────────────────
 run nm-applet                                        # NetworkManager wifi/eth tray
 #run pamac-tray                                       # Arch package manager tray (optional)
-run variety -n                                       # Wallpaper rotator
+run variety                                          # Wallpaper rotator (no -n: a new picture at every login replaced the user's chosen wallpaper)
 run flameshot                                        # Screenshot tool (tray + daemon)
 run xfce4-power-manager                              # Battery / display power management
 run xfce4-clipman                                    # Clipboard manager
