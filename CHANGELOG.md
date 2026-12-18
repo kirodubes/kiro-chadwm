@@ -3,6 +3,9 @@
 ## 2026.12.18
 
 ### What Changed
+- **A new chadwm build runs right after Super+Shift+R.** run.sh's relaunch loop now runs `hash -r` first: the
+  shell kept the path it found at login (`/usr/bin/chadwm`), so the build the tweak tools put in `/usr/local/bin` for a
+  look ran only after the next login (KiroTux chadwm respin on Q, 2026-12-18).
 - **Your chosen wallpaper stays after login.** run.sh started Variety as `variety -n`, which shows the next picture,
   so every login (and every chadwm restart from the tweak tools) replaced the wallpaper with a new one, often a random
   download. It now starts plain `variety`; the picture in `~/.fehbg` stays (KiroTux chadwm test round, all four

@@ -82,4 +82,6 @@ pkill bar.sh
 # ── Window manager loop ───────────────────────────────────────────────────────
 # Keeps restarting chadwm as long as it exits with code 0 (Super+Shift+R).
 # Exits the session when chadwm exits with a non-zero code (Super+Shift+Q).
-while type chadwm >/dev/null; do chadwm && continue || break; done
+# hash -r: look chadwm up on PATH again at every relaunch, so a build the tweak tools just put in /usr/local/bin
+# runs after Super+Shift+R (the shell kept /usr/bin/chadwm from the login until the next login).
+while type chadwm >/dev/null; do hash -r; chadwm && continue || break; done
