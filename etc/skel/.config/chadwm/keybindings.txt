@@ -26,6 +26,7 @@
   super + F12             rofi drun
   super + shift + d       dmenu_run
   super + ctrl + s        kiro-keybindings (this cheatsheet)
+  super + ctrl + shift + g  gaming-tweak-tool (Steam, GameMode, game tweaks)
   super + r               rofi-theme-selector
   alt + r                 rofi-theme-selector
   super + e               code (VS Code)
