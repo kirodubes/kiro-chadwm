@@ -738,6 +738,13 @@ void cleanup(void) {
   while (mons)
     cleanupmon(mons);
   if (showsystray) {
+    /* Hand the icons back to the root window first: destroying the tray would destroy
+     * their windows too, and GTK tray apps exit on that X error (Super+Shift+R killed
+     * nm-applet, pasystray, ...). Back on root they re-dock when the next tray appears. */
+    for (Client *i = systray->icons; i; i = i->next) {
+      XUnmapWindow(dpy, i->win);
+      XReparentWindow(dpy, i->win, root, 0, 0);
+    }
     XUnmapWindow(dpy, systray->win);
     XDestroyWindow(dpy, systray->win);
     free(systray);
@@ -3643,6 +3650,13 @@ void updatesystray(void) {
     XChangeProperty(dpy, systray->win, netatom[NetSystemTrayOrientation],
                     XA_CARDINAL, 32, PropModeReplace,
                     (unsigned char *)&netatom[NetSystemTrayOrientationHorz], 1);
+    /* GTK tray icons (pasystray) recolour -symbolic icons from this property and fall back to black without it,
+     * invisible on the dark bar. Order: fg, error, warning, success, each as 16-bit r,g,b. */
+    Atom traycolors = XInternAtom(dpy, "_NET_SYSTEM_TRAY_COLORS", False);
+    long traycolorvals[] = { 0xffff, 0xffff, 0xffff, 0xeeee, 0x2929, 0x2929,
+                             0xf5f5, 0x7979, 0x0000, 0x4d4d, 0xafaf, 0x3636 };
+    XChangeProperty(dpy, systray->win, traycolors, XA_CARDINAL, 32,
+                    PropModeReplace, (unsigned char *)traycolorvals, 12);
     XChangeWindowAttributes(
         dpy, systray->win, CWEventMask | CWOverrideRedirect | CWBackPixel, &wa);
     XMapRaised(dpy, systray->win);
