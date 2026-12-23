@@ -8,6 +8,10 @@
   Scroll on the icon changes the volume, a right click opens the menu. An existing home folder keeps its old start
   lines: refresh the config with `skell` to get the new icon.
 - **Super+Shift+R keeps the tray icons.** Restarting chadwm used to close the network and volume icons.
+- **The volume icon is readable on a light bar.** It was always white, so it nearly disappeared with a light theme. It is
+  dark on a light bar now and still white on a dark one.
+  If chadwm was built from your own config folder (any look or setting in the TWM tool does that), run `skell` and apply
+  the look again to get this.
 
 ### Technical Details
 - The start block waits up to 10 s until PipeWire's default sink is in the sink list. pasystray never repaints its
@@ -18,6 +22,8 @@
 - The tray announces white as its icon colour (`_NET_SYSTEM_TRAY_COLORS`), as ohmychadwm does: GTK draws symbolic
   icons black without it.
 - `cleanup()` hands the icon windows back to the root window before it destroys the tray (ported from ohmychadwm).
+- `_NET_SYSTEM_TRAY_COLORS` is dark (`#222222`) when the tray background's luminance is above 55 %, else white. It follows `SchemeNorm`, the background of the tray.
+  A pasystray that keeps running while the theme changes repaints at the next volume change.
 
 ### Files Modified
 - `etc/skel/.config/chadwm/scripts/run.sh`
