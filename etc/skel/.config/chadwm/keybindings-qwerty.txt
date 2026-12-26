@@ -26,6 +26,7 @@
   super + shift + d       dmenu_run
   super + ctrl + s        kiro-keybindings (this cheatsheet)
   super + ctrl + shift + g  gaming-tweak-tool (Steam, GameMode, game tweaks)
+  super + ctrl + shift + v  virtual-machine-tweak-tool (QEMU, VirtualBox)
   super + r               rofi-theme-selector
   alt + r                 rofi-theme-selector
   super + e               code (VS Code)
