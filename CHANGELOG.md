@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026.12.28
+
+### What Changed
+
+- **Ctrl + Alt + comma opens Mintstick:** the key was dead, sxhkd wants the word `comma`. New users; goes out with the next build.
+
+### Technical Details
+
+- Same repair as in ohmychadwm (`8be5080`).
+
+### Files Modified
+
+- `etc/skel/.config/chadwm/sxhkd/sxhkdrc`
+
 ## 2026.12.26
 
 ### Super + Ctrl + Shift + V: Virtual Machine Tweak Tool
