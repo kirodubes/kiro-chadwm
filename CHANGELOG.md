@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026.12.30
+
+### The update count in the bar is right
+
+- **What Changed:** the bar kept saying "1 updates" for more than three hours after you had updated, and it could never say "Fully Updated". It now counts again right after pacman is done, and every hour.
+- **Technical Details:** `bar.sh` looks at the time of `/var/lib/pacman/local` and waits while pacman runs (`db.lck`). Exit code 1 of `checkupdates` (no internet) shows nothing and is tried again every minute.
+  Tested in a KiroTux Chadwm VM: updates waiting, pacman busy, done, no internet, internet back. New users get it; an existing `~/.config/chadwm` is not touched.
+- **Files Modified:** `etc/skel/.config/chadwm/scripts/bar.sh`
+
 ## 2026.12.28
 
 ### What Changed

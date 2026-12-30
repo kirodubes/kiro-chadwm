@@ -17,10 +17,13 @@ cpu() {
 
 pkg_updates() {
   #updates=$({ timeout 20 doas xbps-install -un 2>/dev/null || true; } | wc -l) # void
-  updates=$({ timeout 20 checkupdates 2>/dev/null || true; } | wc -l) # arch
+  list=$(timeout 20 checkupdates 2>/dev/null) # arch
+  # 0 = updates, 2 = none, anything else = no answer (no internet yet): say nothing
+  case $? in 0 | 2) ;; *) return ;; esac
+  updates=$(printf '%s' "$list" | grep -c '')
   # updates=$({ timeout 20 aptitude search '~U' 2>/dev/null || true; } | wc -l)  # apt (ubuntu, debian etc)
 
-  if [ -z "$updates" ]; then
+  if [ "$updates" -eq 0 ]; then
     printf "  ^c$green^     Fully Updated"
   else
     printf "  ^c$green^     $updates"" updates"
@@ -56,7 +59,14 @@ clock() {
 
 while true; do
 
-  [ $interval = 0 ] || [ $(($interval % 3600)) = 0 ] && updates=$(pkg_updates)
+  # count the updates every hour (1200 rounds of 3 s), right after pacman changed something, and every minute
+  # as long as there is no answer
+  packages=$(stat -c %Y /var/lib/pacman/local)
+  if [ ! -e /var/lib/pacman/db.lck ] && { [ $((interval % 1200)) = 0 ] || [ "$packages" != "$counted" ] ||
+    { [ -z "$updates" ] && [ $((interval % 20)) = 0 ]; }; }; then
+    updates=$(pkg_updates)
+    counted=$packages
+  fi
   interval=$((interval + 1))
 
 #  sleep 3 && xsetroot -name "$updates $(battery) $(brightness) $(cpu) $(mem) $(wlan) $(clock)"
