@@ -1,5 +1,24 @@
 # Changelog
 
+## 2027.01.02
+
+### What Changed
+
+- **Shortcuts reach your window while a notification is on the screen.** Before, Super+Q closed the notification instead of your window,
+  Super+F did nothing, and the bar showed "xfce4-notifyd" as the title.
+- **Notifications stay clear of the bar.** They could cover the tray icons.
+
+### Technical Details
+
+- Same repair as in ohmychadwm (`e6ea6f0`): a window of the type `_NET_WM_WINDOW_TYPE_NOTIFICATION` is mapped and raised but not managed, and
+  `configurerequest()` shifts it by the height of the bar.
+- Tested in QEMU, old and new version next to each other: Super+Q, Super+F, typing, click to close, three popups, a restart with a popup open.
+- Who rebuilds from an older copy in `~/.config/chadwm` builds that older `dwm.c`.
+
+### Files Modified
+
+- `etc/skel/.config/chadwm/chadwm/dwm.c`, `CHANGELOG.md`
+
 ## 2026.12.30
 
 ### The update count in the bar is right
